@@ -14,6 +14,7 @@ import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ContactSection } from './components/ContactSection';
 import { ProjectModal } from './components/ProjectModal';
 import { CertificateModal } from './components/CertificateModal';
+import { ScrollIndicator } from './components/ScrollIndicator';
 import {
   CERTIFICATIONS,
   PROJECTS,
@@ -112,6 +113,11 @@ export default function App() {
         certificates={CERTIFICATIONS}
         onClose={() => setSelectedCertificate(null)}
         onSelectCertificate={setSelectedCertificate}
+      />
+
+      <ScrollIndicator
+        hidden={Boolean(selectedProject || selectedCertificate)}
+        onNavigate={() => setActiveSection('projects')}
       />
     </div>
   );
