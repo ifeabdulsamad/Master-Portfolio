@@ -23,7 +23,7 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ onSelectCertificate }: ExperienceSectionProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(EXPERIENCE_ITEMS[0]?.id ?? null);
 
   const toggleItem = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -41,7 +41,7 @@ export function ExperienceSection({ onSelectCertificate }: ExperienceSectionProp
       id="experience"
       className="scroll-mt-20 py-16 lg:py-20 bg-surface border-b-2 border-ink"
     >
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col gap-8">
+      <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col gap-8">
         <Reveal>
           <div className="flex flex-col gap-3">
             <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-mintblock border-2 border-ink self-start text-ink">

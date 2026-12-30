@@ -86,6 +86,7 @@ export function CapabilitiesSection({
 }: CapabilitiesSectionProps) {
   const [showCertGallery, setShowCertGallery] = useState(true);
   const [credentialFilter, setCredentialFilter] = useState<CredentialFilter>('all');
+  const [showAllCerts, setShowAllCerts] = useState(false);
 
   const trainingCount = CERTIFICATIONS.filter((c) => c.group === 'training').length;
   const serviceCount = CERTIFICATIONS.filter((c) => c.group === 'service').length;
@@ -94,6 +95,15 @@ export function CapabilitiesSection({
     credentialFilter === 'all'
       ? CERTIFICATIONS
       : CERTIFICATIONS.filter((c) => c.group === credentialFilter);
+
+  const displayedCredentials = showAllCerts
+    ? visibleCredentials
+    : visibleCredentials.slice(0, 6);
+
+  const handleFilterChange = (filter: CredentialFilter) => {
+    setCredentialFilter(filter);
+    setShowAllCerts(false);
+  };
 
   const openLinkedCertificate = (id: string) => {
     const match = CERTIFICATIONS.find((cert) => cert.id === id);
@@ -105,7 +115,7 @@ export function CapabilitiesSection({
       id="capabilities"
       className="scroll-mt-20 py-16 lg:py-20 bg-paper border-b-2 border-ink"
     >
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col gap-12">
+      <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col gap-12">
         {/* Engineering Stack Header */}
         <Reveal>
           <div className="flex flex-col gap-4 max-w-2xl">
@@ -294,7 +304,7 @@ export function CapabilitiesSection({
                 <button
                   type="button"
                   aria-pressed={credentialFilter === 'all'}
-                  onClick={() => setCredentialFilter('all')}
+                  onClick={() => handleFilterChange('all')}
                   className={`font-mono text-xs font-bold uppercase px-3.5 py-2 border-2 border-ink shadow-brutal-sm nb-press cursor-pointer whitespace-nowrap ${
                     credentialFilter === 'all'
                       ? 'bg-ink text-surface'
@@ -306,7 +316,7 @@ export function CapabilitiesSection({
                 <button
                   type="button"
                   aria-pressed={credentialFilter === 'training'}
-                  onClick={() => setCredentialFilter('training')}
+                  onClick={() => handleFilterChange('training')}
                   className={`font-mono text-xs font-bold uppercase px-3.5 py-2 border-2 border-ink shadow-brutal-sm nb-press cursor-pointer whitespace-nowrap ${
                     credentialFilter === 'training'
                       ? 'bg-ink text-surface'
@@ -318,7 +328,7 @@ export function CapabilitiesSection({
                 <button
                   type="button"
                   aria-pressed={credentialFilter === 'service'}
-                  onClick={() => setCredentialFilter('service')}
+                  onClick={() => handleFilterChange('service')}
                   className={`font-mono text-xs font-bold uppercase px-3.5 py-2 border-2 border-ink shadow-brutal-sm nb-press cursor-pointer whitespace-nowrap ${
                     credentialFilter === 'service'
                       ? 'bg-ink text-surface'
@@ -331,7 +341,7 @@ export function CapabilitiesSection({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleCredentials.map((cert, index) => (
+              {displayedCredentials.map((cert, index) => (
                 <button
                   key={`${credentialFilter}-${cert.id}`}
                   type="button"
@@ -380,6 +390,28 @@ export function CapabilitiesSection({
                 </button>
               ))}
             </div>
+
+            {visibleCredentials.length > 6 && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  aria-expanded={showAllCerts}
+                  onClick={() => setShowAllCerts((prev) => !prev)}
+                  className="inline-flex items-center gap-2 bg-surface text-ink font-mono text-xs font-bold uppercase px-5 py-2.5 border-2 border-ink shadow-brutal-sm hover:bg-yellowblock nb-press cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <span>
+                    {showAllCerts
+                      ? 'Show top 6'
+                      : `Show all ${visibleCredentials.length} credentials`}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${showAllCerts ? 'rotate-180' : ''}`}
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

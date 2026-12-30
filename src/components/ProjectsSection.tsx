@@ -62,7 +62,7 @@ export function ProjectsSection({
 
   return (
     <section id="projects" className="scroll-mt-20 py-16 lg:py-20 border-b-2 border-ink bg-surface">
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col gap-10">
+      <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col gap-10">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>

@@ -61,6 +61,18 @@
   }
 }
 
+@layer base {
+  html {
+    font-size: 15.5px;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 15px;
+    }
+  }
+}
+
 @layer utilities {
   .dot-matrix {
     background-image: radial-gradient(#111315 1px, transparent 1px);

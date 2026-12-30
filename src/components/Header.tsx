@@ -32,7 +32,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-30 bg-surface border-b-2 border-ink">
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         <a
           href="#top"
           onClick={() => handleLinkClick('top')}

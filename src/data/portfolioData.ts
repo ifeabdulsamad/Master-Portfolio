@@ -91,11 +91,19 @@ export interface LeadershipItem {
   credentialId?: string;
 }
 
+export interface WorkshopInsetItem {
+  id: string;
+  src: string;
+  alt: string;
+  label: string;
+}
+
 export const PROFILE = {
   initials: 'IA',
   name: 'IFEOLUWA AKINPELU',
   subtitle: 'MECH. ENG // UNILORIN',
   location: 'ILORIN · NIGERIA',
+  badge: 'INNOVATOR & BUILDER',
   email: 'akinpeluifeoluwaa@gmail.com',
   portraitUrl: '/assets/aistudio/1791794640547_e049b602.jpg',
   portraitAlt: 'Portrait of Ifeoluwa Akinpelu',
@@ -104,6 +112,24 @@ export const PROFILE = {
     { label: 'GITHUB ↗', href: 'https://github.com/ifeabdulsamad' },
     { label: 'X ↗', href: 'https://x.com/ifeabdulsamad' },
   ],
+};
+
+export const WORKSHOP_INSETS: {
+  topLeft: WorkshopInsetItem;
+  bottomRight: WorkshopInsetItem;
+} = {
+  topLeft: {
+    id: 'grinder',
+    src: '/assets/aistudio/workshop-grinder.jpg',
+    alt: 'Ifeoluwa Akinpelu cutting metal with an angle grinder in safety gear',
+    label: 'WORKSHOP',
+  },
+  bottomRight: {
+    id: 'lab',
+    src: '/assets/aistudio/workshop-lab.jpg',
+    alt: 'Engineering workshop practical at stainless steel workbench',
+    label: 'LAB PRACTICAL',
+  },
 };
 
 export const HERO_TAGS: { label: string; tone: HeaderTone }[] = [
@@ -166,6 +192,29 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    id: 'machine-vice-assembly',
+    category: 'mechanical',
+    headerLabel: '2D → 3D CAD',
+    headerTone: 'signal',
+    markerShape: 'square',
+    kicker: 'INDIVIDUAL · SOLIDWORKS',
+    title: 'Machine Vice Assembly',
+    summary:
+      'Translated a 6-part 2D orthographic detail drawing (base, fixed & sliding jaws, block, end plate, and square-thread screw) into a mated 3D SolidWorks assembly.',
+    footerLabel: 'SolidWorks · 2D-to-3D',
+    imageUrl: '/assets/aistudio/machine-vice-cad.jpg',
+    imageAlt: '2D orthographic detail drawing of a machine vice beside the completed 3D SolidWorks assembly on screen',
+    imageFit: 'cover',
+    role: 'Individual Mechanical Modeler',
+    status: 'Completed 6-Part Assembly',
+    tools: ['SolidWorks', '2D Blueprint Reading', 'Multi-Part Assembly', 'Thread & CSK Features'],
+    details: [
+      'Interpreted 2D orthographic detail views, section AA, and tolerance callouts (M8-6H tapped holes, Ø12 square thread, and countersunk holes).',
+      'Modeled all 6 components individually: Base, Sliding Jaw, Fixed Jaw, Block, End Plate, and Screw.',
+      'Assembled and mated the parts in SolidWorks (Assem2.SLDASM) with accurate jaw alignment and fastener seating.',
+    ],
+  },
+  {
     id: 'swep-temperature-control',
     category: 'mechanical',
     headerLabel: 'PHYSICAL PROTOTYPE',
@@ -176,6 +225,9 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'Designed and fabricated a custom wooden enclosure under budget constraints for a team-built temperature-responsive environmental prototype.',
     footerLabel: 'Wood Fabrication',
+    imageUrl: '/assets/aistudio/swep-prototype.jpg',
+    imageAlt: 'Team fabricating and measuring the SWEP prototype enclosure in the engineering workshop',
+    imageFit: 'cover',
     blueprintIcon: 'carpenter',
     role: 'Team Enclosure Lead',
     status: 'Physical Prototype Built',
@@ -428,6 +480,71 @@ export const EXPERIENCE_CREDENTIAL_MAP: Record<string, string> = {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    id: 'softrays-autocad',
+    group: 'training',
+    institution: 'Softrays Institute',
+    programme: 'Engineering Design with AutoCAD (2D and 3D)',
+    category: 'Mechanical CAD',
+    date: '2025',
+    tone: 'mintblock',
+    description:
+      'Certificate award from Softrays Institute (Ilorin, Kwara State) for completing training in Engineering Design with AutoCAD (2D and 3D).',
+    imageUrl: '/assets/aistudio/Ex-CAD_0a35cf44.jpg',
+    imageAlt: 'Softrays Institute certificate in Engineering Design with AutoCAD 2D and 3D',
+  },
+  {
+    id: 'yali-renewable-energy',
+    group: 'training',
+    institution: 'YALI Network',
+    programme: 'Understanding Renewable Energy',
+    category: 'Energy Systems',
+    date: 'Sep 6, 2025',
+    tone: 'lilacblock',
+    description:
+      'Completed the Young African Leaders Initiative (YALI) Network course on Understanding Renewable Energy.',
+    imageUrl: '/assets/aistudio/Ex-yalli_e1f42ea2.jpg',
+    imageAlt: 'YALI Network certificate for Understanding Renewable Energy',
+  },
+  {
+    id: 'spe-energy4me',
+    group: 'service',
+    institution: 'SPE International',
+    programme: 'Energy4me Ambassador — Volunteer',
+    category: 'Volunteering',
+    date: '2026',
+    tone: 'blueblock',
+    description:
+      'League of SPE Volunteers Certificate of Recognition for serving as a 2026 Energy4me Ambassador.',
+    imageUrl: '/assets/aistudio/v-spe_2856eb8a.jpg',
+    imageAlt: 'SPE International 2026 Energy4me Ambassador Certificate of Recognition',
+  },
+  {
+    id: 'nuesa-bootcamp-2026',
+    group: 'service',
+    institution: 'NUESA Unilorin Chapter',
+    programme: 'Volunteer — NUESA Bootcamp 2026',
+    category: 'Volunteering',
+    date: '2026',
+    tone: 'signal',
+    description:
+      'Certificate of Volunteering in recognition of service throughout the 6-week intensive NUESA Bootcamp 2026 program.',
+    imageUrl: '/assets/aistudio/v-nuesa_fd3bb290.jpg',
+    imageAlt: 'NUESA Unilorin Bootcamp 2026 Certificate of Volunteering',
+  },
+  {
+    id: 'nsbe-njtd-writing-2026',
+    group: 'training',
+    institution: 'NSBE Unilorin × NJTD',
+    programme: 'Research & Technical Writing Workshop 2026',
+    category: 'Research & Writing',
+    date: 'Dec 18, 2026',
+    tone: 'mintblock',
+    description:
+      'Certificate of Completion for the 3-day intensive Research & Technical Writing Workshop 2026 hosted by NSBE Unilorin and the Nigerian Journal of Technological Development (NJTD).',
+    imageUrl: '/assets/aistudio/IMG_20261224_065415_241_6f711055.jpg',
+    imageAlt: 'NSBE Unilorin and NJTD Certificate of Completion for Research and Technical Writing Workshop 2026',
+  },
+  {
     id: 'mit-data-ml',
     group: 'training',
     institution: 'MIT Open Learning',
@@ -469,32 +586,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     imageAlt: 'NASA Certificate of Achievement for Open Science Essentials awarded to Ifeoluwa Akinpelu',
   },
   {
-    id: 'softrays-autocad',
-    group: 'training',
-    institution: 'Softrays Institute',
-    programme: 'Engineering Design with AutoCAD (2D and 3D)',
-    category: 'Mechanical CAD',
-    date: '2025',
-    tone: 'mintblock',
-    description:
-      'Certificate award from Softrays Institute (Ilorin, Kwara State) for completing training in Engineering Design with AutoCAD (2D and 3D).',
-    imageUrl: '/assets/aistudio/Ex-CAD_0a35cf44.jpg',
-    imageAlt: 'Softrays Institute certificate in Engineering Design with AutoCAD 2D and 3D',
-  },
-  {
-    id: 'yali-renewable-energy',
-    group: 'training',
-    institution: 'YALI Network',
-    programme: 'Understanding Renewable Energy',
-    category: 'Energy Systems',
-    date: 'Sep 6, 2025',
-    tone: 'lilacblock',
-    description:
-      'Completed the Young African Leaders Initiative (YALI) Network course on Understanding Renewable Energy.',
-    imageUrl: '/assets/aistudio/Ex-yalli_e1f42ea2.jpg',
-    imageAlt: 'YALI Network certificate for Understanding Renewable Energy',
-  },
-  {
     id: 'unilever-design-thinking',
     group: 'training',
     institution: 'Unilever FutureX',
@@ -521,17 +612,30 @@ export const CERTIFICATIONS: CertificationItem[] = [
     imageAlt: 'NSBE Unilorin and RAIN Tech Bootcamp UI/UX certificate',
   },
   {
-    id: 'nsbe-njtd-writing-2026',
-    group: 'training',
-    institution: 'NSBE Unilorin × NJTD',
-    programme: 'Research & Technical Writing Workshop 2026',
-    category: 'Research & Writing',
-    date: 'Dec 18, 2026',
-    tone: 'mintblock',
+    id: 'nsbe-nli-2026',
+    group: 'service',
+    institution: 'NSBE (UNILORIN × FUTA × KWASU)',
+    programme: 'National Leadership Institute (NLI)',
+    category: 'Leadership',
+    date: 'Sep 12–20, 2026',
+    tone: 'yellowblock',
     description:
-      'Certificate of Completion for the 3-day intensive Research & Technical Writing Workshop 2026 hosted by NSBE Unilorin and the Nigerian Journal of Technological Development (NJTD).',
-    imageUrl: '/assets/aistudio/IMG_20261224_065415_241_6f711055.jpg',
-    imageAlt: 'NSBE Unilorin and NJTD Certificate of Completion for Research and Technical Writing Workshop 2026',
+      'Certificate of Recognition for service, dedication, and contributions supporting the National Leadership Institute training program.',
+    imageUrl: '/assets/aistudio/Ex-NSBE_37788a04.jpg',
+    imageAlt: 'NSBE National Leadership Institute Certificate of Recognition',
+  },
+  {
+    id: 'gdg-innovation-2026',
+    group: 'service',
+    institution: 'GDG on Campus, University of Ilorin',
+    programme: 'Certificate of Service — Technical Innovation Team',
+    category: 'Leadership',
+    date: '2025/2026',
+    tone: 'yellowblock',
+    description:
+      'In recognition of valuable contribution, dedication, and service to the Technical Innovation Team as a Core Team Member of GDG on Campus, University of Ilorin, during the 2025/2026 session.',
+    imageUrl: '/assets/aistudio/gdg_4462d95b.jpg',
+    imageAlt: 'GDG on Campus University of Ilorin Certificate of Service for Technical Innovation Team Core Team Member',
   },
   {
     id: 'jci-tech-elementary',
@@ -547,45 +651,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     imageAlt: 'JCI Nigeria UNILORIN Certificate of Appreciation for Tech in Elementary trainer',
   },
   {
-    id: 'nsbe-nli-2026',
-    group: 'service',
-    institution: 'NSBE (UNILORIN × FUTA × KWASU)',
-    programme: 'National Leadership Institute (NLI)',
-    category: 'Leadership',
-    date: 'Sep 12–20, 2026',
-    tone: 'yellowblock',
-    description:
-      'Certificate of Recognition for service, dedication, and contributions supporting the National Leadership Institute training program.',
-    imageUrl: '/assets/aistudio/Ex-NSBE_37788a04.jpg',
-    imageAlt: 'NSBE National Leadership Institute Certificate of Recognition',
-  },
-  {
-    id: 'spe-energy4me',
-    group: 'service',
-    institution: 'SPE International',
-    programme: 'Energy4me Ambassador — Volunteer',
-    category: 'Volunteering',
-    date: '2026',
-    tone: 'blueblock',
-    description:
-      'League of SPE Volunteers Certificate of Recognition for serving as a 2026 Energy4me Ambassador.',
-    imageUrl: '/assets/aistudio/v-spe_2856eb8a.jpg',
-    imageAlt: 'SPE International 2026 Energy4me Ambassador Certificate of Recognition',
-  },
-  {
-    id: 'nuesa-bootcamp-2026',
-    group: 'service',
-    institution: 'NUESA Unilorin Chapter',
-    programme: 'Volunteer — NUESA Bootcamp 2026',
-    category: 'Volunteering',
-    date: '2026',
-    tone: 'signal',
-    description:
-      'Certificate of Volunteering in recognition of service throughout the 6-week intensive NUESA Bootcamp 2026 program.',
-    imageUrl: '/assets/aistudio/v-nuesa_fd3bb290.jpg',
-    imageAlt: 'NUESA Unilorin Bootcamp 2026 Certificate of Volunteering',
-  },
-  {
     id: 'fetuils-techhub',
     group: 'service',
     institution: 'FETUILS TechHub',
@@ -597,19 +662,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
       'Certificate of Volunteer Service for helping prepare the Labs, Studio, and Co-workspace innovation space for future training and projects.',
     imageUrl: '/assets/aistudio/v-fetuils_e5177c79.jpg',
     imageAlt: 'FETUILS TechHub Certificate of Volunteer Service',
-  },
-  {
-    id: 'gdg-innovation-2026',
-    group: 'service',
-    institution: 'GDG on Campus, University of Ilorin',
-    programme: 'Certificate of Service — Technical Innovation Team',
-    category: 'Leadership',
-    date: '2025/2026',
-    tone: 'yellowblock',
-    description:
-      'In recognition of valuable contribution, dedication, and service to the Technical Innovation Team as a Core Team Member of GDG on Campus, University of Ilorin, during the 2025/2026 session.',
-    imageUrl: '/assets/aistudio/gdg_4462d95b.jpg',
-    imageAlt: 'GDG on Campus University of Ilorin Certificate of Service for Technical Innovation Team Core Team Member',
   },
   {
     id: 'cowrywise-ambassador',

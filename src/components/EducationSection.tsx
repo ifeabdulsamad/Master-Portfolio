@@ -12,7 +12,7 @@ export function EducationSection() {
       id="education"
       className="scroll-mt-20 py-16 lg:py-20 bg-paper border-b-2 border-ink"
     >
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col gap-8">
+      <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col gap-8">
         <Reveal>
           <div className="flex flex-col gap-3">
             <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-blueblock border-2 border-ink self-start text-ink">

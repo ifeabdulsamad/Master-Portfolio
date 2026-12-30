@@ -54,7 +54,7 @@ export function ContactSection() {
         className="scroll-mt-20 py-16 bg-signal border-b-2 border-ink"
       >
         <Reveal>
-          <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-bold uppercase px-2.5 py-1 bg-surface border-2 border-ink inline-block mb-3 text-ink">
                 06 / SIWES 2027 &amp; COLLABORATION

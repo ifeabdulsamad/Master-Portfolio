@@ -94,7 +94,7 @@ export default function App() {
       </main>
 
       <footer className="bg-ink text-surface py-8">
-        <div className="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-center sm:text-left">
+        <div className="max-w-[76.25rem] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-center sm:text-left">
           <span>IFEOLUWA AKINPELU · MECHANICAL ENGINEERING · ILORIN, NIGERIA</span>
           <span>© 2026</span>
         </div>
